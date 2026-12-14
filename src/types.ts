@@ -6,7 +6,7 @@ export type SentimentOrNotMentioned = Sentiment | 'not_mentioned';
 export type Aspect = 'food_quality' | 'budget' | 'governance' | 'health_impact' | 'logistics'
 
 export type AspectResult = {
-  aspect: Aspect; // aspect
+  aspect: Aspect; 
   label: SentimentOrNotMentioned;        
 }
 
