@@ -1,6 +1,6 @@
 import type { AnalysisResult } from './types';
 
-export const mockAnalysis: AnalysisRresesult = {
+export const mockAnalysis: AnalysisResult = {
   id: "mock-1",
   comment: "Porsinya sedikit, tapi anak saya jadi lebih sehat.",
   results: [
