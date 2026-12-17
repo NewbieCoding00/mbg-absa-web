@@ -9,9 +9,9 @@ type AspectListProps = {
 const aspectText: Record<Aspect, string> = {
     food_quality: "Food Quality",
     budget: "Budget",
-    governance: "Governance",
+    governance: "Governance and Implementation",
     health_impact: "Health Impact",
-    logistics: "Logistics",
+    logistics: "Logistics and distributions",
 }
 
 function AspectList({ results } : AspectListProps) {
