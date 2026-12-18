@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { analyzeComment } from "../mockAnalyze";
 import type { FormEvent } from "react";
 import './CommentForm.css';
 
@@ -8,7 +9,9 @@ function CommentForm() {
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
       event.preventDefault();
-      console.log({comment});
+      const result = analyzeComment(comment);
+      console.log(result);
+      
     }
 
     return (
