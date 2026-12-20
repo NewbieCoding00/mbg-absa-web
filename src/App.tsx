@@ -3,7 +3,7 @@ import type { AnalysisResult } from "./types";
 import AspectList from "./components/AspectList";
 import CommentForm from "./components/CommentForm";
 import HistoryList from "./components/HistoryList";
-
+import CountComment from "./components/CountComment";
 
 function App() {
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
@@ -29,6 +29,7 @@ function App() {
       )}
 
      <HistoryList history={history} />
+     <CountComment count={history.length} />
     </>
   );
 }
