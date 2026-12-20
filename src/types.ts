@@ -15,3 +15,8 @@ export type AnalysisResult = {
   comment: string;
   results: AspectResult[]; 
 }
+
+
+
+
+

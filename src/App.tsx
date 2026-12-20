@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { AnalysisResult } from "./types";
 import AspectList from "./components/AspectList";
 import CommentForm from "./components/CommentForm";
+import HistoryList from "./components/HistoryList";
 
 
 function App() {
@@ -27,17 +28,7 @@ function App() {
         <p>Enter a comment to see the analysis.</p>
       )}
 
-      {history.length === 0 ? (
-        <p>No analyses yet.</p>
-      ) : (
-        <>
-          <ul>
-            {history.map((item) => (
-              <li key={item.id}>{item.comment}</li>
-            ))}
-          </ul>
-        </>
-      )}
+     <HistoryList history={history} />
     </>
   );
 }
