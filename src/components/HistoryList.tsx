@@ -3,10 +3,11 @@ import type { AnalysisResult } from "../types"
 type HistoryListProps = {
   history: AnalysisResult[];
   onClear: () => void;
+  onSelect: (item: AnalysisResult) => void;
 };
 
 
-function HistoryList ({history, onClear} : HistoryListProps) {
+function HistoryList ({history, onClear, onSelect} : HistoryListProps) {
     return (
       <section>
         <h2>History</h2>
@@ -16,7 +17,10 @@ function HistoryList ({history, onClear} : HistoryListProps) {
           <>
             <ul>
               {history.map((item) => (
-                <li key={item.id}>{item.comment}</li>
+                <li key={item.id}>
+                  {item.comment}
+                  <button onClick={() => onSelect(item)}></button>
+                </li>
               ))}
             </ul>
             <button onClick={() => onClear()}>Clear History</button>

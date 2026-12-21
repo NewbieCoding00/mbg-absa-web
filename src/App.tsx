@@ -18,6 +18,10 @@ function App() {
     setHistory([]);
   }
 
+  function handleSelect( item : AnalysisResult) {
+    setAnalysis(item);
+  }
+
   return (
     <>
       <h1>mbg-absa-web</h1>
@@ -32,7 +36,7 @@ function App() {
         <p>Enter a comment to see the analysis.</p>
       )}
 
-     <HistoryList history={history} onClear={handleClear} />
+     <HistoryList history={history} onClear={handleClear} onSelect={handleSelect} />
      <CountComment count={history.length} />
     </>
   );
