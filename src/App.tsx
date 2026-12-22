@@ -28,7 +28,7 @@ function App() {
       )}
 
      <HistoryList history={history} onClear={clearHistory} onSelect={selectAnalysis} />
-     <CountComment count={history.length} />
+     <CountComment />
     </>
   );
 }
