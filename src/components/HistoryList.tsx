@@ -1,13 +1,12 @@
-import type { AnalysisResult } from "../types"
-
-type HistoryListProps = {
-  history: AnalysisResult[];
-  onClear: () => void;
-  onSelect: (item: AnalysisResult) => void;
-};
+import { useAnalysisStore } from "../store";
 
 
-function HistoryList ({history, onClear, onSelect} : HistoryListProps) {
+function HistoryList () {
+
+  const history = useAnalysisStore((state) => state.history);
+
+  const clearHistory = useAnalysisStore((state) => state.clearHistory);
+  const selectAnalysis = useAnalysisStore((state) => state.selectAnalysis);
     return (
       <section>
         <h2>History</h2>
@@ -19,11 +18,11 @@ function HistoryList ({history, onClear, onSelect} : HistoryListProps) {
               {history.map((item) => (
                 <li key={item.id}>
                   {item.comment}
-                  <button onClick={() => onSelect(item)}></button>
+                  <button onClick={() => selectAnalysis(item)}>Select</button>
                 </li>
               ))}
             </ul>
-            <button onClick={() => onClear()}>Clear History</button>
+            <button onClick={() => (clearHistory())}>Clear History</button>
           </>
         )}
       </section>

@@ -7,11 +7,10 @@ import { useAnalysisStore } from "./store";
 function App() {
 
   const analysis = useAnalysisStore((state) => state.analysis);
-  const history = useAnalysisStore((state) => state.history)
+
 
   const addAnalysis = useAnalysisStore((state) => state.addAnalysis);
-  const clearHistory = useAnalysisStore((state) => state.clearHistory);
-  const selectAnalysis = useAnalysisStore((state) => state.selectAnalysis);
+
 
   return (
     <>
@@ -27,7 +26,7 @@ function App() {
         <p>Enter a comment to see the analysis.</p>
       )}
 
-     <HistoryList history={history} onClear={clearHistory} onSelect={selectAnalysis} />
+     <HistoryList  />
      <CountComment />
     </>
   );
