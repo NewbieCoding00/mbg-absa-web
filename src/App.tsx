@@ -1,31 +1,22 @@
-import { useState } from "react";
-import type { AnalysisResult } from "./types";
 import AspectList from "./components/AspectList";
 import CommentForm from "./components/CommentForm";
 import HistoryList from "./components/HistoryList";
 import CountComment from "./components/CountComment";
+import { useAnalysisStore } from "./store";
 
 function App() {
-  const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
-  const [history, setHistory] = useState<AnalysisResult[]>([]);
 
-  function handleAnalyze( result: AnalysisResult ) {
-    setAnalysis(result);
-    setHistory([result, ...history ])
-  }
+  const analysis = useAnalysisStore((state) => state.analysis);
+  const history = useAnalysisStore((state) => state.history)
 
-  function handleClear( ) {
-    setHistory([]);
-  }
-
-  function handleSelect( item : AnalysisResult) {
-    setAnalysis(item);
-  }
+  const addAnalysis = useAnalysisStore((state) => state.addAnalysis);
+  const clearHistory = useAnalysisStore((state) => state.clearHistory);
+  const selectAnalysis = useAnalysisStore((state) => state.selectAnalysis);
 
   return (
     <>
       <h1>mbg-absa-web</h1>
-      <CommentForm onAnalyze={handleAnalyze} />
+      <CommentForm onAnalyze={addAnalysis} />
 
       {analysis ? (
         <>
@@ -36,7 +27,7 @@ function App() {
         <p>Enter a comment to see the analysis.</p>
       )}
 
-     <HistoryList history={history} onClear={handleClear} onSelect={handleSelect} />
+     <HistoryList history={history} onClear={clearHistory} onSelect={selectAnalysis} />
      <CountComment count={history.length} />
     </>
   );
