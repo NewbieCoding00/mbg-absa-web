@@ -11,9 +11,9 @@ const countComment = useAnalysisStore((state) => state.history.length);
     const word = countComment === 1 ? "analysis" : "analyses";
 
     return (
-      <>
+      <p>
         {countComment} {word}
-      </>
+      </p>
     );
 }
     

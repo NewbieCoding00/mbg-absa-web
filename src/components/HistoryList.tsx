@@ -22,7 +22,7 @@ function HistoryList () {
                 </li>
               ))}
             </ul>
-            <button onClick={() => (clearHistory())}>Clear History</button>
+            <button onClick={() => clearHistory()}>Clear History</button>
           </>
         )}
       </section>

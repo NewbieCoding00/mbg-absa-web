@@ -1,21 +1,19 @@
 import AspectList from "./components/AspectList";
 import CommentForm from "./components/CommentForm";
 import HistoryList from "./components/HistoryList";
-import CountComment from "./components/CountComment";
+import CountComment from "./components/AnalysisCount";
 import { useAnalysisStore } from "./store";
+
 
 function App() {
 
   const analysis = useAnalysisStore((state) => state.analysis);
 
 
-  const addAnalysis = useAnalysisStore((state) => state.addAnalysis);
-
-
   return (
     <>
       <h1>mbg-absa-web</h1>
-      <CommentForm onAnalyze={addAnalysis} />
+      <CommentForm />
 
       {analysis ? (
         <>

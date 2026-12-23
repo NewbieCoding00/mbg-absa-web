@@ -1,22 +1,19 @@
 import { useState } from "react";
-import type { AnalysisResult } from "../types";
 import { analyzeComment } from "../mockAnalyze";
 import type { FormEvent } from "react";
 import './CommentForm.css';
-
-type CommentFormProps = {
-  onAnalyze: (result: AnalysisResult) => void;
-};
+import { useAnalysisStore } from "../store";
 
 
-function CommentForm({onAnalyze} : CommentFormProps)  {
+function CommentForm()  {
     const [comment, setComment] = useState("");
     const isInputEmpty = comment.trim() === "";
+    const addAnalysis = useAnalysisStore((state) => state.addAnalysis);
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
       event.preventDefault();
       const result = analyzeComment(comment);
-      onAnalyze(result);
+      addAnalysis(result);
     }
 
     return (
