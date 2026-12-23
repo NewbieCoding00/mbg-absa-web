@@ -11,7 +11,7 @@ function App() {
 
 
   return (
-    <>
+    <main className="container">
       <h1>mbg-absa-web</h1>
       <CommentForm />
 
@@ -26,7 +26,7 @@ function App() {
 
      <HistoryList  />
      <CountComment />
-    </>
+    </main>
   );
 }
 export default App;
