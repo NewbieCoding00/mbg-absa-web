@@ -1,0 +1,8 @@
+.summary-bar {
+    height: 8px;
+    border-radius: 10px;
+}
+
+.bar-positive {
+    background-color: green;
+}
