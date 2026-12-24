@@ -6,3 +6,15 @@
 .bar-positive {
     background-color: green;
 }
+
+.bar-negative {
+    background-color: red;
+}
+
+.bar-neutral {
+    background-color: grey
+}
+
+.bar-not_mentioned {
+    background-color: lightgrey;
+}

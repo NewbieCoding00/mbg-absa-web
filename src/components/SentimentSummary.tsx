@@ -1,33 +1,34 @@
-import type { AspectResult } from "../types";
+import type { AspectResult, SentimentOrNotMentioned } from "../types";
 import './SentimentSummary.css';
 
-type SentimentresultProps = {
+type SentimentSummaryProps = {
     results: AspectResult[];
 }
-
-function SentimentResult({results}: SentimentresultProps) {
-
-    const positiveCount = results.filter((result) => result.label === "positive").length;
-    
-    const negativeCount = results.filter((result) => result.label === "negative").length;
-    
-    const neutralCount = results.filter((result) => result.label === "neutral").length;
-
-    const notMentionedCount = results.filter((result) => result.label === "not_mentioned").length;
+const labels: SentimentOrNotMentioned[] = ["positive", "negative", "neutral", "not_mentioned"];
 
 
-    const percentPositive = (positiveCount / results.length) * 100;
+function SentimentSummary({results}: SentimentSummaryProps) {
+  
+  return (
+    <section>
+      <h2>Summary</h2>
+      {labels.map((label) => {
+        const count = results.filter((result) => result.label === label).length;
+        const percent = ( count / results.length) * 100;
 
-    return (
-      <section>
-        <h2>result</h2>
-        <p>Positive : {positiveCount}</p>
-        <div className="summary-bar bar-positive" style={{ width: `${percentPositive}%` }} />
-        <p>Negative : {negativeCount}</p>
-        <p>Neutral : {neutralCount}</p>
-        <p>Not Mentioned: {notMentionedCount}</p>
-      </section>
-    );
+        return (
+          <div key={label}>
+            <p>
+              {label}: {count}
+            </p>
+            <div className={`bar-${label} summary-bar`} style={{ width: `${percent}%` }} />
+          </div>
+        );
+      })}
+    </section>
+  );
 }
+   
+      
 
-export default SentimentResult;
+export default SentimentSummary;
