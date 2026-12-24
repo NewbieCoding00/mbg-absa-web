@@ -1,7 +1,7 @@
 import AspectList from "./components/AspectList";
 import CommentForm from "./components/CommentForm";
 import HistoryList from "./components/HistoryList";
-import CountComment from "./components/AnalysisCount";
+import AnalysisCount from "./components/AnalysisCount";
 import { useAnalysisStore } from "./store";
 
 
@@ -13,6 +13,7 @@ function App() {
   return (
     <main className="container">
       <h1>mbg-absa-web</h1>
+      <p>Demo: labels come from simple keyword rules. The real model isn't connected yet.</p>
       <CommentForm />
 
       {analysis ? (
@@ -24,8 +25,8 @@ function App() {
         <p>Enter a comment to see the analysis.</p>
       )}
 
-     <HistoryList  />
-     <CountComment />
+      <HistoryList />
+      <AnalysisCount />
     </main>
   );
 }

@@ -1,7 +1,7 @@
 import { useAnalysisStore } from "../store";
 
 
-function CountComment () {
+function AnalysisCount () {
     
 const countComment = useAnalysisStore((state) => state.history.length);
 
@@ -18,4 +18,4 @@ const countComment = useAnalysisStore((state) => state.history.length);
 }
     
 
-export default CountComment;
+export default AnalysisCount;
