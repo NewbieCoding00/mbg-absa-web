@@ -3,6 +3,7 @@ import CommentForm from "./components/CommentForm";
 import HistoryList from "./components/HistoryList";
 import AnalysisCount from "./components/AnalysisCount";
 import { useAnalysisStore } from "./store";
+import SentimentResult from "./components/SentimentSummary";
 
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
       {analysis ? (
         <>
           <p>{analysis.comment}</p>
+          <SentimentResult results={analysis.results} />
           <AspectList results={analysis.results} />
         </>
       ) : (
