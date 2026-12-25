@@ -2,4 +2,35 @@
     width: 100%;
     font-size: 16px;
     box-sizing: border-box;
+    height: 100px;
+    border: 1px solid var(--border);
+    padding: 10px;
+    resize: none;
+}
+
+.button {
+    background-color: #94A3B829;
+    padding: 10px;
+    min-height: 44px;
+    align-self: flex-start;
+    font: inherit;
+    border: none;
+    border-radius: 20px;
+    color: #E2E8F0;
+}
+
+
+.button:hover:not(:disabled) {
+    background-color: #94A3B842;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }

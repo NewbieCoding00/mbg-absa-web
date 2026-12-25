@@ -17,11 +17,11 @@ function CommentForm()  {
     }
 
     return (
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className="comment-form">
         <label htmlFor="comment">Your Comment</label>
         <textarea id="comment" className='comment' value={comment} onChange={(event) => setComment(event.target.value)} />
         <p>Character Count: {comment.length}</p>
-        <button disabled={isInputEmpty}>Analyze</button>
+        <button disabled={isInputEmpty} className="button">Analyze</button>
       </form>
     );
 }
