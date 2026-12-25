@@ -1,17 +1,11 @@
 import type { SentimentOrNotMentioned } from '../types';
 import './SentimentBadge.css';
-
+import { labelText } from '../labels';
 
 type SentimentBadgeProps = {
     label: SentimentOrNotMentioned;
 };
 
-const labelText: Record<SentimentOrNotMentioned, string> = {
-  positive: "Positive",
-  negative: "Negative",
-  neutral: "Neutral",
-  not_mentioned: "Not Mentioned",
-};
 
 function SentimentBadge({ label } : SentimentBadgeProps) {
     return <span className={`badge ${label}`}>{labelText[label]}</span>;

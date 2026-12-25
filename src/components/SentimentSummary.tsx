@@ -1,5 +1,6 @@
 import type { AspectResult, SentimentOrNotMentioned } from "../types";
 import './SentimentSummary.css';
+import { labelText } from "../labels";
 
 type SentimentSummaryProps = {
     results: AspectResult[];
@@ -19,7 +20,7 @@ function SentimentSummary({results}: SentimentSummaryProps) {
         return (
           <div key={label}>
             <p>
-              {label}: {count}
+              {labelText[label]}: {count}
             </p>
             <div className={`bar-${label} summary-bar`} style={{ width: `${percent}%` }} />
           </div>
