@@ -67,8 +67,33 @@ p {
 }
 
 .container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   max-width: 600px;
   margin: 0 auto;
   padding: 16px;
 }
 
+.button {
+  background-color: #94A3B829;
+  padding: 10px;
+  min-height: 44px;
+  font: inherit;
+  border: none;
+  border-radius: 20px;
+  color: #E2E8F0;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button:hover:not(:disabled) {
+  background-color: #94A3B842;
+}
+
+.comment-form .button {
+    align-self: flex-start;
+}

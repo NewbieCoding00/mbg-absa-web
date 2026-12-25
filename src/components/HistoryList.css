@@ -1,0 +1,24 @@
+.history-list {
+    gap: 12px;
+    display: flex;
+    list-style: none;
+    margin: 0;
+    flex-direction: column;
+    padding: 0;
+}
+
+.history-item-row {
+    justify-content: space-between;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.history-item-row .button {
+    flex-shrink: 0;
+}
+
+.history-comment {
+    overflow-wrap: anywhere;
+
+}

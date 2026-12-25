@@ -1,6 +1,5 @@
 import { useAnalysisStore } from "../store";
-
-
+import './HistoryList.css';
 function HistoryList () {
 
   const history = useAnalysisStore((state) => state.history);
@@ -14,15 +13,19 @@ function HistoryList () {
           <p>No analyses yet.</p>
         ) : (
           <>
-            <ul>
+            <ul className="history-list">
               {history.map((item) => (
-                <li key={item.id}>
-                  {item.comment}
-                  <button onClick={() => selectAnalysis(item)}>Select</button>
+                <li key={item.id} className="history-item-row">
+                  <span className="history-comment">{item.comment}</span>
+                  <button onClick={() => selectAnalysis(item)} className="button">
+                    Select
+                  </button>
                 </li>
               ))}
             </ul>
-            <button onClick={() => clearHistory()}>Clear History</button>
+            <button onClick={() => clearHistory()} className="button">
+              Clear History
+            </button>
           </>
         )}
       </section>

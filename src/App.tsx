@@ -18,7 +18,6 @@ function App() {
 
       {analysis ? (
         <>
-          <p>{analysis.comment}</p>
           <SentimentSummary results={analysis.results} />
           <AspectList results={analysis.results} />
         </>
