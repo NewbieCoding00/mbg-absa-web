@@ -1,6 +1,10 @@
 import type { AnalysisResult } from "./types";
 import type { SentimentOrNotMentioned } from "./types";
 
+function wait(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 function getLabel(text: string, positiveWord: string, negativeWord: string): SentimentOrNotMentioned {
     if (text.includes(negativeWord)) {
         return 'negative';
@@ -11,7 +15,8 @@ function getLabel(text: string, positiveWord: string, negativeWord: string): Sen
     return "not_mentioned";
 }
 
-export function analyzeComment(comment : string): AnalysisResult {
+export async function analyzeComment(comment : string): Promise<AnalysisResult> {
+    await wait(1000);
     const lower = comment.toLowerCase();
 
     return {
