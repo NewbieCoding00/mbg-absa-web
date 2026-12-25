@@ -10,15 +10,23 @@ function CommentForm()  {
     const [isLoading, setIsLoading] = useState(false);
     const isInputEmpty = comment.trim() === "";
     const addAnalysis = useAnalysisStore((state) => state.addAnalysis);
+    const [errorMessage, setHasError] = useState(false);
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
       event.preventDefault();
+  
+
+      try {
       setIsLoading(true);
+      setHasError(false); 
       const result = await analyzeComment(comment);
       addAnalysis(result);
-      setIsLoading(false);
+     } catch { 
+      setHasError(true); 
+      } finally {
+      setIsLoading(false);}
     }
-
+    
     return (
       <form onSubmit={handleSubmit} className="comment-form">
         <label htmlFor="comment">Your Comment</label>
@@ -32,6 +40,7 @@ function CommentForm()  {
         <button disabled={isInputEmpty || isLoading} className="button">
           {isLoading ? "Analyzing..." : "Analyze"}
         </button>
+        {errorMessage ? <p role="alert">Analysis Failed. Please try again.</p> : null}
       </form>
     ); 
 };
