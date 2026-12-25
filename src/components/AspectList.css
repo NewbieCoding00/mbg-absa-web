@@ -3,6 +3,8 @@
     padding: 0;
     margin: 0;
     gap: 12px;
+    display: flex;
+    flex-direction: column;
 }
 
 .aspect-result-row {
