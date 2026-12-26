@@ -17,13 +17,10 @@ function getLabel(text: string, positiveWord: string, negativeWord: string): Sen
 
 export async function analyzeComment(comment : string): Promise<AnalysisResult> {
     await wait(1000);
-
-    if (comment.includes("error")) {
-      throw new Error("Analysis failed");
-    }
     
     const lower = comment.toLowerCase();
 
+    
     return {
       id: crypto.randomUUID(),
       comment,

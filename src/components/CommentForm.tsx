@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { analyzeComment } from "../mockAnalyze";
 import type { FormEvent } from "react";
 import './CommentForm.css';
 import { useAnalysisStore } from "../store";
+import { fetchAnalysis } from "./api";
 
 
 function CommentForm()  {
@@ -19,7 +19,7 @@ function CommentForm()  {
       try {
       setIsLoading(true);
       setHasError(false); 
-      const result = await analyzeComment(comment);
+      const result = await fetchAnalysis(comment);
       addAnalysis(result);
      } catch { 
       setHasError(true); 
