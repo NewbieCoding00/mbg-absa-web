@@ -12,8 +12,8 @@ interface AnalysisState {
 export const useAnalysisStore = create<AnalysisState>()((set) => ({
   analysis: null,
   history: [],
-  addAnalysis: (item) => 
-    set((state) => ({analysis: item, history: [item, ...state.history]})),
-  clearHistory: () => set({history: []}),
-  selectAnalysis: (item) => set({analysis: item}),
+  addAnalysis: (item) =>
+    set((state) => ({ analysis: item, history: [item, ...state.history] })),
+  clearHistory: () => set({ history: [] }),
+  selectAnalysis: (item) => set({ analysis: item }),
 }));

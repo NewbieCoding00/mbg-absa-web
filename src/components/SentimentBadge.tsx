@@ -1,16 +1,13 @@
-import type { SentimentOrNotMentioned } from '../types';
-import './SentimentBadge.css';
-import { labelText } from '../labels';
+import type { SentimentOrNotMentioned } from "../types";
+import "./SentimentBadge.css";
+import { labelText } from "../labels";
 
 type SentimentBadgeProps = {
-    label: SentimentOrNotMentioned;
+  label: SentimentOrNotMentioned;
 };
 
-
-function SentimentBadge({ label } : SentimentBadgeProps) {
-    return <span className={`badge ${label}`}>{labelText[label]}</span>;
-
+function SentimentBadge({ label }: SentimentBadgeProps) {
+  return <span className={`badge ${label}`}>{labelText[label]}</span>;
 }
- 
-export default SentimentBadge;
 
+export default SentimentBadge;

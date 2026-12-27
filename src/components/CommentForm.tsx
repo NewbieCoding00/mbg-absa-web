@@ -1,51 +1,49 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import './CommentForm.css';
+import "./CommentForm.css";
 import { useAnalysisStore } from "../store";
 import { fetchAnalysis } from "./api";
 
+function CommentForm() {
+  const [comment, setComment] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const isInputEmpty = comment.trim() === "";
+  const addAnalysis = useAnalysisStore((state) => state.addAnalysis);
+  const [errorMessage, setHasError] = useState(false);
 
-function CommentForm()  {
-    const [comment, setComment] = useState("");
-    const [isLoading, setIsLoading] = useState(false);
-    const isInputEmpty = comment.trim() === "";
-    const addAnalysis = useAnalysisStore((state) => state.addAnalysis);
-    const [errorMessage, setHasError] = useState(false);
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
 
-    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-      event.preventDefault();
-  
-
-      try {
+    try {
       setIsLoading(true);
-      setHasError(false); 
+      setHasError(false);
       const result = await fetchAnalysis(comment);
       addAnalysis(result);
-     } catch { 
-      setHasError(true); 
-      } finally {
-      setIsLoading(false);}
+    } catch {
+      setHasError(true);
+    } finally {
+      setIsLoading(false);
     }
-    
-    return (
-      <form onSubmit={handleSubmit} className="comment-form">
-        <label htmlFor="comment">Your Comment</label>
-        <textarea
-          id="comment"
-          className="comment"
-          value={comment}
-          onChange={(event) => setComment(event.target.value)}
-        />
-        <p>Character Count: {comment.length}</p>
-        <button disabled={isInputEmpty || isLoading} className="button">
-          {isLoading ? "Analyzing..." : "Analyze"}
-        </button>
-        {errorMessage ? <p role="alert">Analysis Failed. Please try again.</p> : null}
-      </form>
-    ); 
-};
+  }
 
-
-
+  return (
+    <form onSubmit={handleSubmit} className="comment-form">
+      <label htmlFor="comment">Your Comment</label>
+      <textarea
+        id="comment"
+        className="comment"
+        value={comment}
+        onChange={(event) => setComment(event.target.value)}
+      />
+      <p>Character Count: {comment.length}</p>
+      <button disabled={isInputEmpty || isLoading} className="button">
+        {isLoading ? "Analyzing..." : "Analyze"}
+      </button>
+      {errorMessage ? (
+        <p role="alert">Analysis Failed. Please try again.</p>
+      ) : null}
+    </form>
+  );
+}
 
 export default CommentForm;

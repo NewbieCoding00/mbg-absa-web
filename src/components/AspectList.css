@@ -1,14 +1,14 @@
 .aspect-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    gap: 12px;
-    display: flex;
-    flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 12px;
+  display: flex;
+  flex-direction: column;
 }
 
 .aspect-result-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }

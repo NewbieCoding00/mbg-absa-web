@@ -6,14 +6,15 @@ import { useAnalysisStore } from "./store";
 import SentimentSummary from "./components/SentimentSummary";
 
 function App() {
-
   const analysis = useAnalysisStore((state) => state.analysis);
-
 
   return (
     <main className="container">
       <h1>mbg-absa-web</h1>
-      <p>Demo: labels come from simple keyword rules. The real model isn't connected yet.</p>
+      <p>
+        Demo: labels come from simple keyword rules. The real model isn't
+        connected yet.
+      </p>
       <CommentForm />
 
       {analysis ? (

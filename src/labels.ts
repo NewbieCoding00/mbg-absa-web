@@ -1,4 +1,4 @@
-import type { SentimentOrNotMentioned } from './types';
+import type { SentimentOrNotMentioned } from "./types";
 
 export const labelText: Record<SentimentOrNotMentioned, string> = {
   positive: "Positive",
@@ -6,6 +6,3 @@ export const labelText: Record<SentimentOrNotMentioned, string> = {
   neutral: "Neutral",
   not_mentioned: "Not Mentioned",
 };
-
- 
-

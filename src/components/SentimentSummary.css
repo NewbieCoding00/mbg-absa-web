@@ -1,20 +1,20 @@
 .summary-bar {
-    height: 8px;
-    border-radius: 10px;
+  height: 8px;
+  border-radius: 10px;
 }
 
 .bar-positive {
-    background-color: green;
+  background-color: green;
 }
 
 .bar-negative {
-    background-color: red;
+  background-color: red;
 }
 
 .bar-neutral {
-    background-color: grey
+  background-color: grey;
 }
 
 .bar-not_mentioned {
-    background-color: lightgrey;
+  background-color: lightgrey;
 }
