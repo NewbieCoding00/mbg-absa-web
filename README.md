@@ -1,73 +1,48 @@
-# React + TypeScript + Vite
+# MBG Sentiment Analyzer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web app that shows how people feel about five aspects of Indonesia's free
+nutritious meal program (MBG), based on a single comment.
 
-Currently, two official plugins are available:
+**Live demo:** https://mbg-absa-web.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Screenshot of the app](./demo.png)
 
-## React Compiler
+## About
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This is the frontend for our group's undergraduate thesis on aspect-based
+sentiment analysis. I designed and built this web app.
 
-## Expanding the ESLint configuration
+One comment can praise one thing and criticise another, so the app gives each
+of the five aspects its own label: positive, negative, neutral or not
+mentioned. The aspects are food quality, budget, governance and
+implementation, health impact, and logistics and distribution.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Status
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
+The interface is finished and can already talk to an API. Our model is still
+in development, so the labels currently come from simple keyword rules.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Features
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+- Analyze a comment and see a label for each of the five aspects
+- Summary bars that count each label
+- A history of past comments that you can open again or clear
+- Loading and error messages while waiting for the analysis
+- Works on phones and in dark mode
+
+## Built with
+
+React, TypeScript, Vite, Zustand and plain CSS
+
+## Run it locally
+
+You need Node.js installed.
+
+```bash
+git clone https://github.com/NewbieCoding00/mbg-absa-web.git
+cd mbg-absa-web
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
-
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+Then open http://localhost:5173.
